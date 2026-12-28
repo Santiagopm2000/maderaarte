@@ -31,7 +31,9 @@ export async function dispatchEvents() {
         method: "POST", body, signal: AbortSignal.timeout(10_000),
         headers: { "content-type": "application/json", "x-maderarte-timestamp": timestamp, "x-maderarte-signature": signature },
       });
-      if (!res.ok) problem = `n8n respondió ${res.status}`;
+      // n8n puede responder 200 con el cuerpo vacío si el flujo se interrumpe: solo vale la confirmación explícita.
+      const confirmed = res.ok && (await res.json().catch(() => null))?.ok === true;
+      if (!confirmed) problem = `n8n no confirmó la entrega (${res.status})`;
     } catch (err) {
       problem = err instanceof Error ? err.message : "Sin conexión con n8n";
     }

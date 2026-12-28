@@ -1,0 +1,413 @@
+{
+  "name": "Mader Arte · Avisos por WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Avisos por WhatsApp\nRecibe los avisos firmados de la plataforma y envía la plantilla de WhatsApp que corresponde.\n\n**Antes de activar**\n1. Completa el nodo **Configuración**.\n2. Asigna la credencial **WhatsApp API** al nodo **Enviar plantilla**.\n3. Crea en Meta las 11 plantillas de `docs/n8n.md`.\n4. Copia la URL de producción del webhook en `N8N_WEBHOOK_URL`.\n\nSi un envío falla, este flujo responde error y la plataforma lo reintenta.",
+        "width": 520,
+        "height": 340,
+        "color": 7
+      },
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Nota 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maderarte-eventos",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Aviso de la plataforma",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6b0a3f0e-7d0e-4c55-9a55-3f3a0a1c0e01"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "data",
+        "destinationKey": "cuerpo",
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000004",
+      "name": "Leer cuerpo",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-0005",
+              "name": "secreto",
+              "value": "PEGAR_N8N_WEBHOOK_SECRET",
+              "type": "string"
+            },
+            {
+              "id": "a-0006",
+              "name": "graph_url",
+              "value": "https://graph.facebook.com/v25.0",
+              "type": "string"
+            },
+            {
+              "id": "a-0007",
+              "name": "phone_number_id",
+              "value": "PEGAR_PHONE_NUMBER_ID",
+              "type": "string"
+            },
+            {
+              "id": "a-0008",
+              "name": "telefono_equipo",
+              "value": "573000000000",
+              "type": "string"
+            },
+            {
+              "id": "a-0009",
+              "name": "idioma_plantillas",
+              "value": "es",
+              "type": "string"
+            },
+            {
+              "id": "a-0010",
+              "name": "firma",
+              "value": "={{ $('Aviso de la plataforma').item.json.headers['x-maderarte-signature'] ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a-0011",
+              "name": "sello",
+              "value": "={{ $('Aviso de la plataforma').item.json.headers['x-maderarte-timestamp'] ?? '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000012",
+      "name": "Configuración",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.sello }}.{{ $json.cuerpo }}",
+        "dataPropertyName": "firma_esperada",
+        "secret": "={{ $json.secreto }}",
+        "encoding": "hex"
+      },
+      "id": "00000000-0000-4000-8000-000000000013",
+      "name": "Calcular firma",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-0014",
+              "leftValue": "={{ $json.firma }}",
+              "rightValue": "={{ $json.firma_esperada }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c-0015",
+              "leftValue": "={{ Math.abs(Date.now() / 1000 - Number($json.sello)) }}",
+              "rightValue": 300,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000016",
+      "name": "¿Firma válida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"error\": \"Firma no válida\" }",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000017",
+      "name": "Rechazar",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1100,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configuración').first().json;\nconst { tipo, datos } = JSON.parse($json.cuerpo);\nconst { cliente, oportunidad, proyecto, cotizacion, ot, cita, pago, enlace_cliente: enlace } = datos;\n\nconst pesos = (n) => '$' + Math.round(Number(n ?? 0)).toLocaleString('es-CO');\nconst fecha = (d) => (d ? d.slice(0, 10).split('-').reverse().join('/') : 'por definir');\nconst ETAPAS = { pendiente: 'pendiente de iniciar', corte: 'en corte', armado: 'en armado', acabados: 'en acabados', listo_instalacion: 'listo para instalación', instalacion: 'en instalación', entregado: 'entregado' };\nconst CITAS = { visita: 'visita técnica', medicion: 'toma de medidas', instalacion: 'instalación', entrega: 'entrega' };\n\nconst nombre = (cliente?.nombre ?? '').split(' ')[0] || 'cliente';\nconst ref = `${cliente?.nombre ?? 'Sin cliente'} (${proyecto?.codigo ?? oportunidad?.codigo ?? 'sin proyecto'})`;\nconst aCliente = (plantilla, ...valores) => ({ para: cliente?.telefono, plantilla, valores });\nconst aEquipo = (asunto, detalle) => ({ para: cfg.telefono_equipo, plantilla: 'equipo_aviso', valores: [asunto, detalle] });\n\n// Un solo destinatario por aviso: así un reintento nunca duplica mensajes.\nconst AVISOS = {\n  'prospecto.creado': () => aEquipo('Nuevo prospecto', `${ref}, tel. ${cliente?.telefono}. ${datos.descripcion || 'Sin descripción'}`),\n  'cotizacion.enviada': () => aCliente('cotizacion_enviada', nombre, cotizacion.codigo, pesos(cotizacion.total), fecha(cotizacion.vence), enlace),\n  'cotizacion.pendiente': () => aCliente('cotizacion_recordatorio', nombre, cotizacion.codigo, fecha(cotizacion.vence), enlace),\n  'cotizacion.aprobada': () => aEquipo('Cotización aprobada', `${ref}, ${cotizacion.codigo} por ${pesos(cotizacion.total)}. Anticipo: ${pesos(cotizacion.anticipo)}`),\n  'contrato.firmado': () => aEquipo('Contrato firmado', ref),\n  'ot.creada': () => aCliente('produccion_iniciada', nombre, ot.codigo, fecha(ot.entrega), enlace),\n  'ot.etapa': () => aCliente('avance_proyecto', nombre, ETAPAS[ot.etapa] ?? ot.etapa, enlace),\n  'ot.fecha': () => aCliente('fecha_entrega', nombre, fecha(ot.entrega), enlace),\n  'ot.atrasada': () => aEquipo('Orden atrasada', `${ot.codigo}, ${ref}, ${ot.dias} día(s) de atraso, ${ETAPAS[ot.etapa] ?? ot.etapa}`),\n  'cita.solicitada': () => aEquipo('Visita por confirmar', `${ref}, ${CITAS[cita.tipo]} el ${cita.inicio_local}`),\n  'cita.programada': () => aCliente('cita_confirmada', nombre, CITAS[cita.tipo], cita.inicio_local, cita.direccion || 'la dirección acordada'),\n  'cita.recordatorio': () => aCliente('cita_recordatorio', nombre, CITAS[cita.tipo], cita.inicio_local, cita.direccion || 'la dirección acordada'),\n  'cita.cancelada': () => aCliente('cita_cancelada', nombre, CITAS[cita.tipo], cita.inicio_local),\n  'cita.incumplida': () => aEquipo('Cita sin completar', `${ref}, ${CITAS[cita.tipo]} del ${cita.inicio_local}`),\n  'pago.validado': () => aCliente('pago_recibido', nombre, pesos(pago.valor), pesos(pago.saldo), enlace),\n  'saldo.recordatorio': () => aCliente('saldo_pendiente', nombre, pesos(datos.saldo), enlace),\n};\n\nconst aviso = AVISOS[tipo]?.();\nif (!aviso?.para) return [{ json: { enviar: false, tipo } }];\n// Meta rechaza variables vacías, con saltos de línea o muy largas.\nconst limpio = (v) => String(v || '-').replace(/\\s+/g, ' ').trim().slice(0, 300);\nreturn [{ json: {\n  enviar: true,\n  mensaje: {\n    messaging_product: 'whatsapp', to: aviso.para, type: 'template',\n    template: {\n      name: aviso.plantilla, language: { code: cfg.idioma_plantillas },\n      components: [{ type: 'body', parameters: aviso.valores.map((v) => ({ type: 'text', text: limpio(v) })) }],\n    },\n  },\n} }];"
+      },
+      "id": "00000000-0000-4000-8000-000000000018",
+      "name": "Elegir plantilla",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-0019",
+              "leftValue": "={{ $json.enviar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000020",
+      "name": "¿Hay destinatario?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configuración').first().json.graph_url }}/{{ $('Configuración').first().json.phone_number_id }}/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.mensaje) }}",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000021",
+      "name": "Enviar plantilla",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        -120
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"error\": \"WhatsApp no aceptó el mensaje\" }",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000022",
+      "name": "Avisar que falló",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1760,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "id": "00000000-0000-4000-8000-000000000023",
+      "name": "Confirmar",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1760,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Aviso de la plataforma": {
+      "main": [
+        [
+          {
+            "node": "Leer cuerpo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer cuerpo": {
+      "main": [
+        [
+          {
+            "node": "Configuración",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuración": {
+      "main": [
+        [
+          {
+            "node": "Calcular firma",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular firma": {
+      "main": [
+        [
+          {
+            "node": "¿Firma válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Firma válida?": {
+      "main": [
+        [
+          {
+            "node": "Elegir plantilla",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rechazar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Elegir plantilla": {
+      "main": [
+        [
+          {
+            "node": "¿Hay destinatario?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hay destinatario?": {
+      "main": [
+        [
+          {
+            "node": "Enviar plantilla",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirmar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar plantilla": {
+      "main": [
+        [
+          {
+            "node": "Confirmar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar que falló",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Bogota",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {}
+}

@@ -56,8 +56,9 @@ test("el resumen del cliente no expone costos ni utilidades", async () => {
 
 test("los eventos llegan firmados a n8n y se reintentan si falla", async () => {
   const port = Number(new URL(process.env.N8N_WEBHOOK_URL).port);
+  // Si el flujo se interrumpe, n8n responde 200 con el cuerpo vacío: debe contar como fallo.
   const got = []; let broken = true;
-  const server = createServer((req, res) => { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => { got.push({ h: req.headers, b }); res.statusCode = broken ? 500 : 200; res.end("{}"); }); });
+  const server = createServer((req, res) => { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => { got.push({ h: req.headers, b }); res.end(broken ? "" : '{"ok":true}'); }); });
   await new Promise((r) => server.listen(port, "127.0.0.1", r));
   try {
     ok(await root.from("outbox_events").update({ delivered_at: new Date().toISOString() }).is("delivered_at", null));
@@ -69,6 +70,9 @@ test("los eventos llegan firmados a n8n y se reintentan si falla", async () => {
     ok(await root.from("outbox_events").update({ next_attempt_at: new Date().toISOString() }).is("delivered_at", null));
     const second = await call("/tareas", { method: "POST" });
     assert.ok(second.data.avisos.enviados >= 1); assert.equal(second.data.avisos.fallidos, 0);
+    ok(await root.from("outbox_events").insert({ type: "contrato.firmado", payload: { marca: "viejo" }, created_at: new Date(Date.now() - 3 * 864e5).toISOString() }));
+    await call("/tareas", { method: "POST" });
+    assert.ok(!got.some((g) => g.b.includes("viejo")), "un aviso de hace tres días ya no se envía");
     const mine = got.filter((g) => g.b.includes(lead.id));
     assert.equal(mine.length, 2, "un intento fallido y uno exitoso");
     const { h, b } = mine[1];

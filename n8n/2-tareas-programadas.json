@@ -1,0 +1,82 @@
+{
+  "name": "Mader Arte · Tareas programadas",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Tareas programadas\nCada 10 minutos la plataforma marca vencimientos, genera recordatorios y reintenta avisos.\n\n**Antes de activar**: cambia la dirección en **Ejecutar tareas** y asigna la credencial **Header Auth** (nombre `Authorization`, valor `Bearer` y la clave `N8N_API_KEY`).",
+        "width": 440,
+        "height": 230,
+        "color": 7
+      },
+      "id": "00000000-0000-4000-8000-000000000025",
+      "name": "Nota 24",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000026",
+      "name": "Cada 10 minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://TU-DOMINIO/api/v1/tareas",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "00000000-0000-4000-8000-000000000027",
+      "name": "Ejecutar tareas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Cada 10 minutos": {
+      "main": [
+        [
+          {
+            "node": "Ejecutar tareas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Bogota",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {}
+}
