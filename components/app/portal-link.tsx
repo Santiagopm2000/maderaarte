@@ -10,7 +10,7 @@ export function PortalLink({ url, clientId, seen }: { url: string; clientId: str
       <h3 className="font-semibold">Enlace privado</h3>
       <p className="muted mt-1">Aquí el cliente aprueba, firma y sigue su proyecto. {seen ? `Lo abrió por última vez el ${seen}.` : "Aún no lo ha abierto."}</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button className="btn-plain flex-1" onClick={() => navigator.clipboard.writeText(url).then(() => toast("Enlace copiado"), () => toast(url))}><Copy size={16} />Copiar enlace</button>
+        <button className="btn-plain flex-1" onClick={() => navigator.clipboard ? navigator.clipboard.writeText(url).then(() => toast("Enlace copiado"), () => toast(url)) : toast(url)}><Copy size={16} />Copiar enlace</button>
         <a className="btn-plain" href={url} target="_blank" rel="noreferrer">Abrir</a>
       </div>
       <details className="mt-2">

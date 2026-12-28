@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 
 const config: NextConfig = {
+  output: process.env.DOCKER_BUILD ? "standalone" : undefined,
   serverExternalPackages: ["@react-pdf/renderer"],
   outputFileTracingIncludes: { "/api/pdf/**": ["./lib/pdf/fonts/*"], "/c/**": ["./lib/pdf/fonts/*"] },
   poweredByHeader: false,

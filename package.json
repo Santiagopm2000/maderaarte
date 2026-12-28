@@ -4,16 +4,17 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "crear-admin": "node --env-file=.env.local scripts/crear-admin.mjs",
-    "demo": "node --env-file=.env.local scripts/demo.mjs",
-    "test": "node --env-file=.env.local --test --test-concurrency=1 tests/*.test.mjs"
+    "migrar": "npx -y supabase@3.8.0 db push --yes --remote=\"${SUPABASE_DB_URL:?Falta SUPABASE_DB_URL en .env}\"",
+    "crear-admin": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/crear-admin.mjs",
+    "demo": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/demo.mjs",
+    "test": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --test --test-concurrency=1 tests/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^6.0.1",

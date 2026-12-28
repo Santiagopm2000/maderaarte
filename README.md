@@ -10,9 +10,66 @@ Plataforma para vender, cotizar, fabricar y entregar muebles a medida: sitio pú
 
 Más detalle en [Arquitectura](docs/arquitectura.md), [API y eventos](docs/api.md) y [n8n y WhatsApp](docs/n8n.md).
 
-## Poner en marcha
+## Probar con Docker y Supabase
 
-Necesitas Node.js 22 o superior y un proyecto de [Supabase](https://supabase.com).
+La aplicación corre en tu equipo con Docker y la base queda en tu proyecto de Supabase. No necesitas instalar Node.js. Usa un proyecto de Supabase nuevo, solo para pruebas.
+
+1. Descarga el código y crea el archivo de configuración.
+
+   ```bash
+   git clone https://github.com/Santiagopm2000/maderaarte.git
+   cd maderaarte
+   cp .env.example .env
+   ```
+
+2. Completa `.env`. Deja vacías las variables de n8n si aún no lo usas.
+
+   | Variable | Dónde está |
+   | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Project Settings → API Keys, la que empieza por `sb_publishable_` |
+   | `SUPABASE_SECRET_KEY` | Project Settings → API Keys, la que empieza por `sb_secret_` |
+   | `APP_URL` | `http://localhost:3000` para probar en tu equipo |
+   | `SUPABASE_DB_URL` | Botón **Connect** → **Session pooler**. Cambia `[YOUR-PASSWORD]` por la contraseña de la base |
+   | `DEMO_PASSWORD` | La que quieras para las cuentas de prueba, de 10 caracteres o más y sin `$` |
+
+   Si la contraseña de la base tiene símbolos como `@`, `#`, `/` o `$`, cámbiala por una de letras y números en **Project Settings → Database**.
+
+3. Crea las tablas, reglas y permisos.
+
+   ```bash
+   docker compose run --rm herramientas npm run migrar
+   ```
+
+4. Carga los datos de prueba.
+
+   ```bash
+   docker compose run --rm herramientas npm run demo -- --confirmar
+   ```
+
+5. Inicia la aplicación.
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+6. Abre `http://localhost:3000/ingresar` y entra con `admin@demo.maderarte.test` y tu `DEMO_PASSWORD`. También existen `comercial`, `tecnico`, `tecnico2` y `contabilidad`.
+
+7. En Supabase, abre **Authentication → Sign In / Providers** y desactiva el registro de usuarios nuevos.
+
+Para empezar sin datos ficticios, cambia el paso 4 por `docker compose run --rm herramientas npm run crear-admin -- "Nombre Apellido" correo@empresa.com`.
+
+| Si ocurre esto | Haz esto |
+| --- | --- |
+| Cambiaste la dirección o la clave pública de Supabase, `APP_URL` o el WhatsApp | `docker compose up -d --build`, porque quedan fijas al construir |
+| El puerto 3000 está ocupado | Cambia `PUERTO` y `APP_URL` en `.env` y repite el paso 5 |
+| Quieres ver los errores | `docker compose logs -f app` |
+| Descargaste una versión nueva | Repite los pasos 3 y 5 |
+| Vas a abrirla desde otro equipo o celular | Pon en `APP_URL` la dirección que usarán. La instalación como app exige HTTPS |
+
+## Poner en marcha sin Docker
+
+Necesitas Node.js 22.9 o superior y un proyecto de [Supabase](https://supabase.com).
 
 1. Instala las dependencias.
 

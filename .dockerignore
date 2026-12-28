@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+.env*
+docs
+n8n
+tests
+supabase/.temp
+supabase/.branches
+*.tsbuildinfo
