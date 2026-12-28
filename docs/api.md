@@ -31,7 +31,7 @@ No existe ninguna ruta para aprobar pagos, cambiar precios ni confirmar fechas. 
 }
 ```
 
-Obligatorios: `nombre`, `telefono` y `tipo_mueble` (`cocina`, `closet`, `puerta`, `bano`, `estudio` o `personalizado`). Medidas en centímetros. Responde `{ "oportunidad": { "id": "…", "codigo": "OP-2026-0001" } }`.
+Obligatorios: `nombre`, `telefono` y `tipo_mueble` (`cocina`, `closet`, `puerta`, `bano`, `estudio` o `personalizado`). `origen` es opcional: `whatsapp` (por defecto) o `web`. Medidas en centímetros. Responde `{ "oportunidad": { "id": "…", "codigo": "OP-2026-0001" } }`.
 
 ### POST /prospectos/{id}/archivos
 
@@ -107,6 +107,10 @@ La plataforma envía un `POST` a `N8N_WEBHOOK_URL` por cada evento.
 - `x-maderarte-signature`: HMAC-SHA256 en hexadecimal de `timestamp + "." + cuerpo`, con `N8N_WEBHOOK_SECRET`.
 
 Calcula la firma sobre el cuerpo original, sin volver a convertirlo, y rechaza marcas de más de cinco minutos.
+
+### Chat del sitio
+
+Cada mensaje llega a `N8N_CHAT_WEBHOOK_URL` como `{ "sesion": "…", "mensaje": "…" }`, con la misma firma. Responde `{ "respuesta": "…" }` en menos de 45 segundos.
 
 ### Confirmar la entrega
 

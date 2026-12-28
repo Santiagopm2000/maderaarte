@@ -30,6 +30,7 @@ export default async function Page() {
               <Field label="Dirección"><input name="address" defaultValue={s.address} className="input" /></Field>
               <Field label="Ciudad"><input name="city" defaultValue={s.city} className="input" /></Field>
               <Field label="Teléfono"><input name="phone" defaultValue={s.phone} className="input" /></Field>
+              <Field label="WhatsApp del sitio" hint="Número del botón de la página pública"><input name="whatsapp" type="tel" defaultValue={s.whatsapp ? phoneText(s.whatsapp) : ""} className="input" /></Field>
               <Field label="Correo"><input name="email" type="email" defaultValue={s.email} className="input" /></Field>
               {n("margin_media", "Margen Gama Media, %", "Precio = costo ÷ (1 − margen)")}{n("margin_premium", "Margen Gama Premium, %")}
               {n("tax_rate", "IVA, %")}{n("quote_valid_days", "Vigencia de cotizaciones, días")}

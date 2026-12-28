@@ -64,7 +64,7 @@ Para empezar sin datos ficticios, cambia el paso 4 por `docker compose run --rm 
 | Cambiaste la dirección o la clave pública de Supabase, `APP_URL` o el WhatsApp | `docker compose up -d --build`, porque quedan fijas al construir |
 | El puerto 3000 está ocupado | Cambia `PUERTO` y `APP_URL` en `.env` y repite el paso 5 |
 | Quieres ver los errores | `docker compose logs -f app` |
-| Descargaste una versión nueva | Repite los pasos 3 y 5 |
+| Descargaste una versión nueva | `docker compose build herramientas` y repite los pasos 3 y 5 |
 | Vas a abrirla desde otro equipo o celular | Pon en `APP_URL` la dirección que usarán. La instalación como app exige HTTPS |
 
 ## Poner en marcha sin Docker
@@ -117,10 +117,11 @@ Necesitas Node.js 22.9 o superior y un proyecto de [Supabase](https://supabase.c
 | `APP_URL` | Dirección pública; se usa en los enlaces de los clientes |
 | `N8N_API_KEY` | Clave con la que n8n usa la API. Mínimo 24 caracteres |
 | `N8N_WEBHOOK_URL` | Webhook de n8n que recibe los avisos |
-| `N8N_WEBHOOK_SECRET` | Clave con la que se firman los avisos |
-| `NEXT_PUBLIC_WHATSAPP` | Número del botón de WhatsApp del sitio. Opcional |
+| `N8N_WEBHOOK_SECRET` | Clave con la que se firman los avisos y el chat |
+| `N8N_CHAT_WEBHOOK_URL` | Webhook de n8n que responde el chat del sitio |
+| `NEXT_PUBLIC_WHATSAPP` | Número del botón de WhatsApp del sitio. También se escribe en **Configuración**, que tiene prioridad |
 
-Sin las tres variables de n8n la plataforma funciona completa, pero no salen mensajes de WhatsApp.
+Sin las variables de n8n la plataforma funciona, pero no salen mensajes de WhatsApp. El chat del sitio sigue visible: responde las preguntas frecuentes y, para lo demás, lleva a WhatsApp o al formulario.
 
 ## Publicar
 
@@ -158,5 +159,6 @@ Las pruebas se niegan a correr contra una base que no sea local.
 
 - Un abogado debe revisar las condiciones del contrato que vienen de ejemplo. La firma es electrónica simple: guarda nombre, documento, trazo, fecha, IP y una huella del contenido.
 - Confirma los textos del sitio público, en especial las gamas y el proceso.
+- Las imágenes de `public/sitio` son ilustraciones 3D. Para usar fotos reales, reemplázalas con el mismo nombre y proporción. `heroe` necesita fondo transparente. Las que terminan en `-m` son la versión de 960 px para celular.
 - Revisa márgenes (35 % y 42 %), IVA (19 %) y precios de materiales: son valores iniciales.
 - Activa las copias de seguridad en Supabase.

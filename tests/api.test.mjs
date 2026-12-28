@@ -97,3 +97,18 @@ test("el enlace privado solo muestra documentos de su cliente", async () => {
   assert.equal((await fetch(`${base}/api/pdf/cotizacion/${id}`)).status, 401);
   assert.equal((await fetch(`${base}/api/exportar/pagos`)).status, 401);
 });
+
+test("el chat del sitio firma los mensajes y rechaza otros orígenes", async () => {
+  const port = Number(new URL(process.env.N8N_CHAT_WEBHOOK_URL).port);
+  let got;
+  const server = createServer((req, res) => { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => { got = { h: req.headers, b }; res.end('{"respuesta":"Hola"}'); }); });
+  await new Promise((r) => server.listen(port, "127.0.0.1", r));
+  const ask = (origin, mensaje = "Hola") => fetch(`${base}/api/chat`, { method: "POST", headers: { "content-type": "application/json", origin }, body: JSON.stringify({ sesion: "a".repeat(32), mensaje }) });
+  try {
+    assert.equal((await ask("https://otro.test")).status, 403);
+    assert.equal((await ask(base, "")).status, 422);
+    assert.equal(got, undefined);
+    assert.deepEqual(await (await ask(base)).json(), { respuesta: "Hola" });
+    assert.equal(got.h["x-maderarte-signature"], createHmac("sha256", process.env.N8N_WEBHOOK_SECRET).update(`${got.h["x-maderarte-timestamp"]}.${got.b}`).digest("hex"));
+  } finally { server.close(); }
+});

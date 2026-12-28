@@ -1,12 +1,13 @@
 # n8n y WhatsApp
 
-La carpeta [`n8n`](../n8n) trae tres flujos para importar.
+La carpeta [`n8n`](../n8n) trae cuatro flujos para importar.
 
 | Flujo | Qué hace |
 | --- | --- |
 | `1-avisos-whatsapp.json` | Recibe los avisos de la plataforma, comprueba la firma y envía la plantilla de WhatsApp |
 | `2-tareas-programadas.json` | Llama a la plataforma cada 10 minutos para vencimientos, recordatorios y reintentos |
 | `3-asistente-whatsapp.json` | Atiende a los clientes con IA y responde al equipo con los pendientes |
+| `4-chat-sitio.json` | Responde con IA el chat de ayuda de la página pública |
 
 Se probaron en n8n 1.123 con la plataforma real y con WhatsApp, Claude y OpenAI simulados. Falta probarlos con las cuentas reales.
 
@@ -29,10 +30,11 @@ Se probaron en n8n 1.123 con la plataforma real y con WhatsApp, Claude y OpenAI 
 
 ## Pasos
 
-1. Importa los tres archivos en n8n.
-2. Asigna las credenciales. En el flujo 3 llévalas también a cada herramienta del asistente.
-3. Completa el nodo **Configuración** de los flujos 1 y 3, y la dirección en **Ejecutar tareas** del flujo 2. Los teléfonos van con indicativo y sin signos: `573001234567`.
+1. Importa los cuatro archivos en n8n.
+2. Asigna las credenciales. En los flujos 3 y 4 llévalas también a cada herramienta del asistente.
+3. Completa el nodo **Configuración** de los flujos 1, 3 y 4, y la dirección en **Ejecutar tareas** del flujo 2. Los teléfonos van con indicativo y sin signos: `573001234567`.
 4. En la plataforma, define `N8N_API_KEY`, `N8N_WEBHOOK_SECRET` y `N8N_WEBHOOK_URL` con la dirección de **producción** del webhook del flujo 1, que termina en `/webhook/maderarte-eventos`.
+   Para el chat del sitio, define `N8N_CHAT_WEBHOOK_URL` con la dirección de producción del flujo 4, que termina en `/webhook/maderarte-chat`.
 5. Crea las plantillas en Meta y espera su aprobación.
 6. Activa los flujos y registra un prospecto de prueba en el sitio público. Debe llegar un WhatsApp al teléfono del equipo.
 
@@ -68,6 +70,15 @@ Meta solo deja iniciar conversaciones con plantillas aprobadas. Créalas en espa
 - No tiene herramientas para precios, pagos, contratos ni fechas de entrega.
 - Los números de `telefonos_equipo` no hablan con la IA: reciben el resumen de pendientes, que incluye saldos. Mantén esa lista al día.
 - La conversación se recuerda mientras n8n esté encendido. Al reiniciarlo, el asistente vuelve a consultar el proyecto.
+
+## Chat del sitio
+
+El chat no necesita WhatsApp ni Meta: basta con n8n, la clave de Anthropic y el flujo 4. Puede ser lo primero que actives.
+
+- Informa, registra prospectos y solicita visitas, que quedan por confirmar.
+- No consulta datos de clientes, porque en una página web no se puede comprobar quién escribe.
+- Admite 40 mensajes por hora desde la misma conexión.
+- Si n8n no responde, ofrece WhatsApp y el formulario.
 
 ## Si algo no llega
 

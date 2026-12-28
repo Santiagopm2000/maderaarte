@@ -495,14 +495,14 @@ isOneToOne: false
                   ]
                 },"settings": {
                   Row: {
-                    "address": string,"city": string,"company_name": string,"contract_terms": string,"delivery_days": number,"email": string,"id": boolean,"margin_media": number,"margin_premium": number,"phone": string,"quote_valid_days": number,"reminder_hours": number,"tax_id": string,"tax_rate": number,"timezone": string,"warning_days": number,"work_days": (number)[],"workday_end": string,"workday_start": string
+                    "address": string,"city": string,"company_name": string,"contract_terms": string,"delivery_days": number,"email": string,"id": boolean,"margin_media": number,"margin_premium": number,"phone": string,"quote_valid_days": number,"reminder_hours": number,"tax_id": string,"tax_rate": number,"timezone": string,"warning_days": number,"whatsapp": string,"work_days": (number)[],"workday_end": string,"workday_start": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string,"city"?: string,"company_name"?: string,"contract_terms"?: string,"delivery_days"?: number,"email"?: string,"id"?: boolean,"margin_media"?: number,"margin_premium"?: number,"phone"?: string,"quote_valid_days"?: number,"reminder_hours"?: number,"tax_id"?: string,"tax_rate"?: number,"timezone"?: string,"warning_days"?: number,"work_days"?: (number)[],"workday_end"?: string,"workday_start"?: string
+                    "address"?: string,"city"?: string,"company_name"?: string,"contract_terms"?: string,"delivery_days"?: number,"email"?: string,"id"?: boolean,"margin_media"?: number,"margin_premium"?: number,"phone"?: string,"quote_valid_days"?: number,"reminder_hours"?: number,"tax_id"?: string,"tax_rate"?: number,"timezone"?: string,"warning_days"?: number,"whatsapp"?: string,"work_days"?: (number)[],"workday_end"?: string,"workday_start"?: string
                   }
                   Update: {
-                    "address"?: string,"city"?: string,"company_name"?: string,"contract_terms"?: string,"delivery_days"?: number,"email"?: string,"id"?: boolean,"margin_media"?: number,"margin_premium"?: number,"phone"?: string,"quote_valid_days"?: number,"reminder_hours"?: number,"tax_id"?: string,"tax_rate"?: number,"timezone"?: string,"warning_days"?: number,"work_days"?: (number)[],"workday_end"?: string,"workday_start"?: string
+                    "address"?: string,"city"?: string,"company_name"?: string,"contract_terms"?: string,"delivery_days"?: number,"email"?: string,"id"?: boolean,"margin_media"?: number,"margin_premium"?: number,"phone"?: string,"quote_valid_days"?: number,"reminder_hours"?: number,"tax_id"?: string,"tax_rate"?: number,"timezone"?: string,"warning_days"?: number,"whatsapp"?: string,"work_days"?: (number)[],"workday_end"?: string,"workday_start"?: string
                   }
                   Relationships: [
                     
@@ -631,7 +631,10 @@ isOneToOne: false
 "approve_quote":
 { Args: { "p_name": string,"p_quote": string,"p_via": string }; Returns: string
                            },
-"available_slots":
+"chat_allowed":
+{ Args: { "p_ip_hash": string }; Returns: boolean
+                           }
+,"available_slots":
 { Args: { "p_date": string,"p_ignore"?: string,"p_minutes"?: number,"p_user"?: string }; Returns: {
               "ends_at": string,"starts_at": string
             }[]

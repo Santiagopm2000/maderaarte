@@ -59,6 +59,7 @@ export async function saveSettings(_: Result, form: FormData): Promise<Result> {
   const hour = z.string().regex(/^\d{2}:\d{2}/, "Elige la hora de la jornada");
   const data = z.object({
     company_name: f.text("Nombre de la empresa", 120), tax_id: f.optional(40), address: f.optional(200), city: f.optional(80), phone: f.optional(40), email: f.email,
+    whatsapp: f.phone.transform((v) => (/^3\d{9}$/.test(v) ? `57${v}` : v)).optional(),
     margin_media: n("Margen Gama Media", 0, 94), margin_premium: n("Margen Gama Premium", 0, 94), tax_rate: n("IVA", 0, 50),
     quote_valid_days: n("Vigencia", 1, 180), delivery_days: n("Plazo de entrega", 1, 365), warning_days: n("Días de aviso", 0, 60), reminder_hours: n("Recordatorio", 1, 168),
     workday_start: hour, workday_end: hour, contract_terms: z.string("Escribe las condiciones del contrato").min(50, "Las condiciones del contrato están muy cortas").max(20000),
@@ -66,7 +67,7 @@ export async function saveSettings(_: Result, form: FormData): Promise<Result> {
   if (!data.success) return invalid(data.error);
   if (!days.length) return fail("Elige al menos un día de trabajo");
   const d = data.data;
-  const { error } = await db.from("settings").update({ ...d, tax_id: d.tax_id ?? "", address: d.address ?? "", city: d.city ?? "", phone: d.phone ?? "", email: d.email ?? "", work_days: days }).eq("id", true);
+  const { error } = await db.from("settings").update({ ...d, tax_id: d.tax_id ?? "", address: d.address ?? "", city: d.city ?? "", phone: d.phone ?? "", whatsapp: d.whatsapp ?? "", email: d.email ?? "", work_days: days }).eq("id", true);
   return finish(error, { message: "Configuración guardada" });
 }
 
