@@ -31,7 +31,7 @@ No existe ninguna ruta para aprobar pagos, cambiar precios ni confirmar fechas. 
 }
 ```
 
-Obligatorios: `nombre`, `telefono` y `tipo_mueble` (`cocina`, `closet`, `puerta`, `bano`, `estudio` o `personalizado`). `origen` es opcional: `whatsapp` (por defecto) o `web`. Medidas en centímetros. Responde `{ "oportunidad": { "id": "…", "codigo": "OP-2026-0001" } }`.
+Obligatorios: `nombre`, `telefono` y `tipo_mueble` (`cocina`, `closet`, `puerta`, `bano`, `estudio`, `moldura` o `personalizado`). `origen` es opcional: `whatsapp` (por defecto) o `web`. Medidas en centímetros. Responde `{ "oportunidad": { "id": "…", "codigo": "OP-2026-0001" } }`.
 
 ### POST /prospectos/{id}/archivos
 

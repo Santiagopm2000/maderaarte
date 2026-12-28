@@ -58,7 +58,7 @@ export default async function Page({ params }: PageProps<"/app/produccion/[id]">
         </div>
         <div className="min-w-0 space-y-4">
           <Section title="Datos de la orden">
-            <Facts items={[["Tipo de mueble", FURNITURE[lead.furniture_type]], ["Responsable", w.users?.full_name], ["Inicio", date(w.start_date)], ["Entrega comprometida", date(w.due_date)], ["Dirección", lead.site_address ?? lead.clients?.address], ["Ciudad", lead.clients?.city], ...(quote ? [["Costo estimado", money(quote.cost_total)] as [string, string]] : []), ["Indicaciones", w.notes]]} />
+            <Facts items={[["Tipo de trabajo", FURNITURE[lead.furniture_type]], ["Responsable", w.users?.full_name], ["Inicio", date(w.start_date)], ["Entrega comprometida", date(w.due_date)], ["Dirección", lead.site_address ?? lead.clients?.address], ["Ciudad", lead.clients?.city], ...(quote ? [["Costo estimado", money(quote.cost_total)] as [string, string]] : []), ["Indicaciones", w.notes]]} />
             {user.role === "admin" && <div className="mt-4"><Reveal label="Asignar responsable y fechas" open={!w.responsible_id}>
               <Form action={updateWorkOrder} submit="Guardar cambios">
                 <input type="hidden" name="id" value={id} />

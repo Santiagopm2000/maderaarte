@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
 
-const LINKS = [["#muebles", "Muebles"], ["#proceso", "Cómo trabajamos"], ["#gamas", "Gamas"]];
+const LINKS = [["#muebles", "Lo que hacemos"], ["#proceso", "Cómo trabajamos"], ["#gamas", "Gamas"]];
 
 export function Nav() {
   const [open, setOpen] = useState(false);

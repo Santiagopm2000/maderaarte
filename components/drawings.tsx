@@ -11,7 +11,7 @@ export const TONES: Record<"navy" | "light", Tone> = {
 type Kind = Enums<"furniture_type">;
 export const SIZE: Record<Kind, { w: number; h: number }> = {
   cocina: { w: 300, h: 225 }, closet: { w: 240, h: 240 }, puerta: { w: 95, h: 215 },
-  bano: { w: 120, h: 190 }, estudio: { w: 210, h: 240 }, personalizado: { w: 200, h: 100 },
+  bano: { w: 120, h: 190 }, estudio: { w: 210, h: 240 }, moldura: { w: 300, h: 210 }, personalizado: { w: 200, h: 100 },
 };
 
 const R = ({ x, y, w, h, f, r = 1.5 }: { x: number; y: number; w: number; h: number; f: string; r?: number }) => (
@@ -92,6 +92,17 @@ export function Furniture({ kind, tone }: { kind: Kind; tone: Tone }): ReactNode
           <R x={9} y={-79} w={62} h={76} f={b} />
           <R x={74} y={-79} w={62} h={76} f={b} />
           <R x={139} y={-79} w={62} h={76} f={b} />
+        </g>
+      );
+    case "moldura":
+      return (
+        <g>
+          {[[0, -210, 62, 210], [76, -210, 148, 128], [76, -68, 148, 68], [238, -210, 62, 210]].map(([x, y, w, h]) => (
+            <g key={`${x}${y}`} fill="none" strokeLinejoin="miter">
+              <rect x={x + 3} y={y + 3} width={w - 6} height={h - 6} stroke={a} strokeWidth={6} />
+              <rect x={x + 8.5} y={y + 8.5} width={w - 17} height={h - 17} stroke={b} strokeWidth={2} />
+            </g>
+          ))}
         </g>
       );
     case "personalizado":

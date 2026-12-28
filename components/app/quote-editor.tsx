@@ -70,7 +70,7 @@ export function QuoteEditor({ id, leadId, initial, materials, margins }: { id: s
 
         <div className="panel p-4 sm:p-6">
           <h2 className="subtitle mb-1">Materiales, mano de obra y otros costos</h2>
-          <p className="muted mb-4">Medidas en centímetros. Lo que se cobra por m² usa ancho por alto; por metro lineal usa el largo.</p>
+          <p className="muted mb-4">Medidas en centímetros. Lo que se cobra por m² usa ancho por alto; por metro lineal usa el largo. En un marco de moldura, el largo es la suma de sus cuatro lados.</p>
           <ul className="space-y-3">
             {rows.map((r, n) => (
               <li key={r.key} className="rounded-lg border border-line p-3">
@@ -92,7 +92,7 @@ export function QuoteEditor({ id, leadId, initial, materials, margins }: { id: s
               </li>
             ))}
           </ul>
-          {!rows.length && <p className="muted mb-3">Empieza por el material principal del mueble.</p>}
+          {!rows.length && <p className="muted mb-3">Empieza por el material principal.</p>}
           <div className="mt-4 flex flex-wrap gap-2">
             <select aria-label="Agregar material o herraje" className="input w-full sm:w-72" value="" onChange={(e) => addMaterial(e.target.value)}>
               <option value="">Agregar material o herraje</option>

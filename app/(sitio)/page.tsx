@@ -25,20 +25,21 @@ const Photo = ({ name, alt = "", className, wide, eager, style }: { name: string
     alt={alt} className={className} style={style} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
 );
 
-const PIECES: { kind: Kind; photo: string; text: string }[] = [
+const PIECES: { kind: Kind; photo: string; text: string; wide?: boolean }[] = [
   { kind: "cocina", photo: "cocina", text: "Muebles altos y bajos, islas y torres de hornos, ajustados a tus puntos de agua, gas y luz." },
   { kind: "closet", photo: "closet", text: "Interiores pensados para lo que de verdad guardas." },
   { kind: "puerta", photo: "puerta", text: "De paso, de entrada y corredizas." },
   { kind: "bano", photo: "bano", text: "Muebles para lavamanos y torres auxiliares." },
   { kind: "estudio", photo: "estudio", text: "Bibliotecas de piso a techo y escritorios." },
   { kind: "personalizado", photo: "medida", text: "Mesas, camas, muebles de TV o la pieza que tengas en mente." },
+  { kind: "moldura", photo: "moldura", text: "Marcos y molduras de madera para darles forma a tus paredes, a la vista o para pintar.", wide: true },
 ];
 
 const STEPS = [
   { title: "Visita y medidas", text: "Vamos a tu espacio, escuchamos qué necesitas y tomamos medidas.", photo: "vacio" },
   { title: "Cotización", text: "Recibes el detalle de materiales, el valor total y el plazo. La apruebas desde tu celular.", photo: "boceto" },
   { title: "Contrato y fabricación", text: "Firmas en línea y con el anticipo empezamos. Sigues cada etapa desde tu enlace privado.", photo: "armado" },
-  { title: "Instalación", text: "Instalamos en la fecha acordada y recibes tu mueble terminado.", photo: "dia" },
+  { title: "Instalación", text: "Instalamos en la fecha acordada y recibes el trabajo terminado.", photo: "dia" },
 ];
 
 const TIERS = [
@@ -101,7 +102,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </div>
         </Escena>
         <p className="mx-auto max-w-5xl px-6 pb-24 text-center text-2xl leading-snug text-slate sm:pb-32 sm:text-3xl">
-          Diseñamos cocinas, clósets, puertas, muebles de baño y bibliotecas al centímetro, para que cada pieza parezca haber estado siempre ahí.
+          Diseñamos cocinas, clósets, puertas, muebles de baño, bibliotecas y molduras decorativas al centímetro, para que cada pieza parezca haber estado siempre ahí.
         </p>
 
         <section aria-label="Planos" className="mx-auto max-w-7xl px-4 pb-24 sm:px-8 sm:pb-32">
@@ -115,7 +116,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <Plan kind="cocina" view="60 -130 130 90" />
             <Plan kind="bano" className="hidden lg:grid lg:row-span-2" />
             <Plan kind="estudio" className="col-span-2 row-span-2 lg:row-span-1" />
-            <Plan kind="closet" view="76 -118 90 100" className="lg:hidden" />
+            <Plan kind="moldura" className="col-span-2 row-span-2 lg:row-span-1" />
+            <Plan kind="moldura" view="-8 -218 112 80" className="hidden lg:grid" />
+            <Plan kind="closet" view="76 -118 90 100" />
           </div>
         </section>
 
@@ -164,8 +167,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">Lo que hacemos</h2>
           <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 lg:grid-cols-3 lg:gap-y-12">
             {PIECES.map((l) => (
-              <Link key={l.kind} href={`/?mueble=${l.kind}#cotizar`} className="group">
-                <div className="aspect-[2/3] overflow-hidden rounded-xl bg-cream"><Photo name={l.photo} alt={`${FURNITURE[l.kind]} a medida`} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+              <Link key={l.kind} href={`/?mueble=${l.kind}#cotizar`} className={`group ${l.wide ? "col-span-2 lg:col-span-3" : ""}`}>
+                <div className={`${l.wide ? "aspect-[4/3] sm:aspect-video lg:aspect-[2/1]" : "aspect-[2/3]"} overflow-hidden rounded-xl bg-cream`}><Photo name={l.photo} alt={`${FURNITURE[l.kind]} a medida`} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
                 <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="font-semibold sm:text-lg">{FURNITURE[l.kind]}</h3>
                   <span className="text-sm font-semibold underline decoration-navy/30 underline-offset-4 group-hover:decoration-navy">Cotizar</span>
@@ -219,7 +222,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-16 pb-28 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
           <div><Logo on="light" /><p className="mt-4 max-w-xs text-sm leading-relaxed text-slate">Diseño exclusivo en muebles de madera: los diseñamos, fabricamos e instalamos a tu medida.</p><p className="mt-4 text-xs text-slate">Las imágenes son ilustraciones 3D de ejemplo.</p></div>
-          <FootList title="Muebles">{PIECES.map((l) => <Link key={l.kind} href={`/?mueble=${l.kind}#cotizar`}>{FURNITURE[l.kind]}</Link>)}</FootList>
+          <FootList title="Lo que hacemos">{PIECES.map((l) => <Link key={l.kind} href={`/?mueble=${l.kind}#cotizar`}>{FURNITURE[l.kind]}</Link>)}</FootList>
           <FootList title="Mader Arte"><a href="#proceso">Cómo trabajamos</a><a href="#gamas">Gamas</a><Link href="/ingresar">Ingreso del equipo</Link></FootList>
           <FootList title="Contacto">
             {info.whatsapp && <a href={info.whatsappUrl!} target="_blank" rel="noopener">WhatsApp {phoneText(info.whatsapp)}</a>}

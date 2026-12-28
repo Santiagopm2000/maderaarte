@@ -59,7 +59,7 @@ const Pairs = ({ items }: { items: [string, string][] }) => (
 );
 
 const ClientBlock = ({ c, project, type }: { c: Client; project: string; type: Enums<"furniture_type"> }) => (
-  <Pairs items={[["Cliente", c.nombre], ["Proyecto", project], ["Teléfono", phoneText(c.telefono)], ["Tipo de mueble", FURNITURE[type]], ["Dirección", join(c.direccion, c.ciudad)], ["Documento", c.documento ?? ""]]} />
+  <Pairs items={[["Cliente", c.nombre], ["Proyecto", project], ["Teléfono", phoneText(c.telefono)], ["Tipo de trabajo", FURNITURE[type]], ["Dirección", join(c.direccion, c.ciudad)], ["Documento", c.documento ?? ""]]} />
 );
 
 const pieces = (i: Item) => (i.unidad === "m2" || i.unidad === "ml" ? `${number(i.cantidad)} ${i.cantidad === 1 ? "pieza" : "piezas"}` : units(i.cantidad, i.unidad));

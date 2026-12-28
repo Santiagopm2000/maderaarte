@@ -4,7 +4,7 @@ import { FURNITURE } from "./labels";
 import { serviceClient } from "./supabase/server";
 
 const DAYS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
-const WELCOME = "Hola, quiero información sobre un mueble a medida.";
+const WELCOME = "Hola, quiero información sobre un trabajo a medida.";
 
 export type Topic = { question: string; answer: string };
 
@@ -19,7 +19,7 @@ export async function siteInfo() {
   const hours = s && days.length ? `Atendemos ${days.length > 1 ? `${days.slice(0, -1).join(", ")} y ${days.at(-1)}` : days[0]}, de ${s.workday_start.slice(0, 5)} a ${s.workday_end.slice(0, 5)}.` : null;
   const topics: Topic[] = [
     { question: "¿Cómo es el proceso?", answer: "Vamos a tu espacio y medimos. Con eso recibes una cotización detallada. Si la apruebas, firmas en línea, pagas el anticipo y empezamos a fabricar. Al final instalamos en la fecha acordada." },
-    { question: "¿Qué muebles hacen?", answer: `${Object.values(FURNITURE).join(", ")}. Todo a la medida de tu espacio.` },
+    { question: "¿Qué hacen?", answer: `${Object.values(FURNITURE).join(", ")}. Todo a la medida de tu espacio.` },
     { question: "¿Cuánto cuesta?", answer: "Depende de las medidas, los materiales y la gama. Un asesor te da el precio en una cotización después de la visita. Puedes pedirla en el formulario de esta página." },
     ...(hours ? [{ question: "¿Cuál es el horario?", answer: `${hours}${address ? ` Estamos en ${address}.` : ""}` }] : []),
   ];

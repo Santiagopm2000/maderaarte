@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: PageProps<"/app/ventas/nuev
           </div>
         )}
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Tipo de mueble"><select name="furniture_type" required defaultValue="" className="input"><option value="" disabled>Elige una opción</option><Options from={FURNITURE} /></select></Field>
+          <Field label="Tipo de trabajo"><select name="furniture_type" required defaultValue="" className="input"><option value="" disabled>Elige una opción</option><Options from={FURNITURE} /></select></Field>
           <Field label="Cómo nos conoció"><select name="source" defaultValue="otro" className="input"><Options from={SOURCE} /></select></Field>
           <Field label="Dirección de la obra (opcional)"><input name="site_address" className="input" maxLength={200} /></Field>
           <Field label="Responsable comercial"><select name="assigned_to" defaultValue={user.id} className="input">{team?.map((t) => <option key={t.id} value={t.id}>{t.full_name}</option>)}</select></Field>

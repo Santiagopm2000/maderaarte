@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: PageProps<"/app/ventas">) {
   return (
     <>
       <PageHead title="Ventas"><Link href="/app/ventas/nueva" className="btn-primary"><Plus size={18} />Nueva oportunidad</Link></PageHead>
-      <nav aria-label="Filtrar por mueble" className="mb-5 flex gap-2 overflow-x-auto pb-1">
+      <nav aria-label="Filtrar por tipo de trabajo" className="mb-5 flex gap-2 overflow-x-auto pb-1">
         {[[null, "Todos"] as const, ...Object.entries(FURNITURE)].map(([k, v]) => (
           <Link key={v} href={k ? `/app/ventas?tipo=${k}` : "/app/ventas"} aria-current={kind === k ? "true" : undefined}
             className={`inline-flex min-h-10 shrink-0 items-center rounded-lg px-3 text-sm font-medium ${kind === k ? "bg-navy text-cream" : "bg-cream"}`}>{v}</Link>

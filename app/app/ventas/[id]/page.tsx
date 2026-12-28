@@ -150,7 +150,7 @@ export default async function Page({ params }: PageProps<"/app/ventas/[id]">) {
                 <Reveal label="Editar solicitud">
                   <Form action={updateLead} submit="Guardar cambios">
                     <input type="hidden" name="id" value={id} />
-                    <Field label="Tipo de mueble"><select name="furniture_type" defaultValue={lead.furniture_type} className="input"><Options from={FURNITURE} /></select></Field>
+                    <Field label="Tipo de trabajo"><select name="furniture_type" defaultValue={lead.furniture_type} className="input"><Options from={FURNITURE} /></select></Field>
                     <Field label="Qué necesita"><textarea name="description" rows={4} defaultValue={lead.description} className="input" /></Field>
                     <Field label="Dirección de la obra"><input name="site_address" defaultValue={lead.site_address ?? ""} className="input" /></Field>
                     <Field label="Cómo nos conoció"><select name="source" defaultValue={lead.source} className="input"><Options from={SOURCE} /></select></Field>

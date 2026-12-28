@@ -2,7 +2,8 @@ import type { Enums } from "./db";
 
 export const FURNITURE: Record<Enums<"furniture_type">, string> = {
   cocina: "Cocina integral", closet: "Clóset o vestier", puerta: "Puertas",
-  bano: "Mueble de baño", estudio: "Estudio o biblioteca", personalizado: "Mobiliario personalizado",
+  bano: "Mueble de baño", estudio: "Estudio o biblioteca", moldura: "Molduras decorativas",
+  personalizado: "Mobiliario personalizado",
 };
 export const LEAD_STAGE: Record<Enums<"lead_stage">, string> = {
   nuevo: "Nuevo", contactado: "Contactado", visita: "Visita", cotizado: "Cotizado",

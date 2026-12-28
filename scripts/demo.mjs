@@ -30,6 +30,7 @@ const catalog = [
   ["Tablero melamina 18 mm blanco", "material", "media", "lamina", 168000, "Maderas del Centro"], ["Tablero melamina 18 mm nogal", "material", "media", "lamina", 214000, "Maderas del Centro"],
   ["MDF 15 mm para frentes", "material", "media", "lamina", 142000, "Maderas del Centro"], ["Fondo MDF 3 mm", "material", "media", "lamina", 46000, "Maderas del Centro"], ["Mesón en quarztone 15 mm", "material", "media", "ml", 385000, "Mesones y Piedra"],
   ["Canto PVC 22 mm", "material", "media", "ml", 1800, "Herrajes Bogotá"], ["Bisagra cierre suave", "herraje", "media", "unidad", 7800, "Herrajes Bogotá"], ["Corredera telescópica 45 cm", "herraje", "media", "juego", 26500, "Herrajes Bogotá"], ["Manija perfil aluminio", "herraje", "media", "unidad", 14500, "Herrajes Bogotá"],
+  ["Moldura de pino 6 cm", "material", "media", "ml", 9800, "Maderas del Centro"], ["Moldura de roble 6 cm", "material", "premium", "ml", 34000, "Aserrío San José"],
   ["Madera maciza de cedro", "material", "premium", "m2", 298000, "Aserrío San José"], ["Tablero enchapado en roble 18 mm", "material", "premium", "lamina", 486000, "Maderas del Centro"], ["Frente lacado poliuretano", "material", "premium", "m2", 265000, "Lacas y Color"], ["Mesón en sinterizado 12 mm", "material", "premium", "ml", 980000, "Mesones y Piedra"],
   ["Bisagra oculta 110° regulable", "herraje", "premium", "unidad", 21500, "Herrajes Bogotá"], ["Corredera oculta extracción total", "herraje", "premium", "juego", 124000, "Herrajes Bogotá"], ["Sistema corredizo oculto para puerta", "herraje", "premium", "juego", 540000, "Herrajes Bogotá"],
 ];
@@ -126,7 +127,11 @@ l = await lead("Santiago y Paula Moreno", "3155550106", "Cajicá", "Conjunto Hac
 await quote(l, "Cocina Moreno", "media", "Cocina lineal con torre de hornos, frentes en melamina y mesón en quarztone.", [mat("Tablero melamina 18 mm blanco", 9), mat("MDF 15 mm para frentes", 4), mat("Mesón en quarztone 15 mm", 1, 360, null, 60), mat("Bisagra cierre suave", 24), mat("Corredera telescópica 45 cm", 6), mat("Manija perfil aluminio", 18), labor(11), freight(280000)], 50, 35);
 await quote(l, "Cocina Moreno", "premium", "Cocina lineal con torre de hornos, frentes lacados y mesón en sinterizado.", [mat("Tablero enchapado en roble 18 mm", 8), mat("Frente lacado poliuretano", 12, 60, 80), mat("Mesón en sinterizado 12 mm", 1, 360, null, 60), mat("Bisagra oculta 110° regulable", 24), mat("Corredera oculta extracción total", 6), labor(14), freight(280000)], 60, 45);
 
-// 7 a 9. Prospectos
+// 7. Molduras decorativas, cotización enviada
+l = await lead("Patricia Londoño", "3195550110", "Bogotá", "Calle 106 # 19-30, apto 402", "moldura", "Tres marcos de moldura en la pared principal de la sala, para pintar del color del muro.", "web", [["Marcos laterales", 90, 200, null], ["Marco central", 240, 130, null]]);
+await quote(l, "Molduras sala Londoño", "media", "Tres marcos de moldura en pino con esquinas a inglete, instalados y listos para pintar.\nNo incluye pintura del muro.", [mat("Moldura de pino 6 cm", 2, 580), mat("Moldura de pino 6 cm", 1, 740), labor(2), freight(70000)], 50, 10);
+
+// 8 a 10. Prospectos
 l = await lead("Gloria Inés Pardo", "3165550107", "Bogotá", "Transversal 60 # 115-58", "closet", "Dos clósets para habitaciones de los niños.", "local", [["Habitación 1", 180, 240, 60], ["Habitación 2", 160, 240, 60]]);
 await book(l, "visita", "tecnico2", 1, 60);
 l = await lead("Camilo Herrera", "3175550108", "La Calera", "Kilómetro 4 vía La Calera", "personalizado", "Mesa de comedor para diez personas en madera maciza.", "redes", [["Comedor", 280, null, 110]]);

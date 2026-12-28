@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl() || "http://localhost:3000"),
   title: { default: "Mader Arte: muebles de madera a medida", template: "%s | Mader Arte" },
-  description: "Diseño, fabricación e instalación de cocinas integrales, clósets, puertas, muebles de baño, bibliotecas y mobiliario a medida.",
+  description: "Diseño, fabricación e instalación de cocinas integrales, clósets, puertas, muebles de baño, bibliotecas, molduras decorativas y mobiliario a medida.",
   applicationName: "Mader Arte",
   appleWebApp: { capable: true, title: "Mader Arte", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },

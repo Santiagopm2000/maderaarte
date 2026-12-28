@@ -45,4 +45,4 @@ export const f = {
     width: z.number().positive().max(5000).nullable(), height: z.number().positive().max(5000).nullable(), depth: z.number().positive().max(5000).nullable(),
   }).refine((m) => m.width || m.height || m.depth, "Cada fila necesita al menos una medida")).max(40)),
 };
-export const furnitureType = z.enum(["cocina", "closet", "puerta", "bano", "estudio", "personalizado"], "Elige el tipo de mueble");
+export const furnitureType = z.enum(["cocina", "closet", "puerta", "bano", "estudio", "moldura", "personalizado"], "Elige el tipo de trabajo");

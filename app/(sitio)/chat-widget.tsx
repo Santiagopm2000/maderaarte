@@ -6,7 +6,7 @@ import type { Topic } from "@/lib/site";
 
 type Message = { mine: boolean; text: string; help?: boolean };
 const KEY = "maderarte-chat";
-const HELLO: Message = { mine: false, text: "Hola. Soy el asistente de Mader Arte. ¿Qué quieres saber sobre tu mueble?" };
+const HELLO: Message = { mine: false, text: "Hola. Soy el asistente de Mader Arte. ¿Qué quieres saber?" };
 const newSession = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 
 export function ChatWidget({ whatsappUrl, topics }: { whatsappUrl: string | null; topics: Topic[] }) {
