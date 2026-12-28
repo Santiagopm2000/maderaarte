@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1e2a3a;
+  --color-navy-2: #2a394d;
+  --color-navy-3: #3c4e66;
+  --color-slate: #586475;
+  --color-cream: #f7eee1;
+  --color-ivory: #faf7f0;
+  --color-line: #e5dccd;
+  --color-ok: #2a7352;
+  --color-ok-soft: #dfeee5;
+  --color-warn: #8f5d0f;
+  --color-warn-soft: #f8e8c4;
+  --color-bad: #a8332a;
+  --color-bad-soft: #f8dfda;
+  --font-sans: "Montserrat Variable", system-ui, sans-serif;
+  --font-display: "Oranienbaum", Georgia, serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-ivory text-navy font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, summary, label[for], select { cursor: pointer; }
+  :focus-visible { outline: 3px solid #6f8fb8; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn, .btn-primary, .btn-plain, .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-55; }
+  .btn-primary { @apply bg-navy text-cream hover:bg-navy-3; }
+  .btn-plain { @apply border border-navy/25 bg-white text-navy hover:border-navy; }
+  .btn-danger { @apply border border-bad/40 bg-white text-bad hover:bg-bad-soft; }
+  .input { @apply block min-h-11 w-full min-w-0 rounded-lg border border-navy/25 bg-white px-3 py-2 text-base text-navy placeholder:text-slate/70 sm:text-sm; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .title { @apply font-display text-3xl leading-tight sm:text-4xl; }
+  .subtitle { @apply font-display text-2xl leading-tight; }
+  .muted { @apply text-sm text-slate; }
+  .num { font-variant-numeric: tabular-nums; }
+  .link { @apply font-medium underline decoration-navy/30 underline-offset-4 hover:decoration-navy; }
+  .table { @apply w-full text-sm; }
+  .table th { @apply border-b border-line px-4 py-3 text-left font-medium whitespace-nowrap text-slate; }
+  .table td { @apply border-b border-line/70 px-4 py-3 align-top; }
+  .table tr:last-child td { @apply border-b-0; }
+}
+
+/* Los planos del sitio se dibujan una sola vez al cargar */
+@keyframes trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.trazo [pathLength] { stroke-dasharray: 1; animation: trazo 1.6s cubic-bezier(.4, 0, .2, 1) both; }
