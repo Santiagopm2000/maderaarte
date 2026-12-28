@@ -1,4 +1,5 @@
 import { api, ApiError, phoneKey } from "@/lib/api";
+import { appUrl } from "@/lib/env";
 import { dateTime } from "@/lib/format";
 import { APPOINTMENT, FURNITURE, LEAD_STAGE, QUOTE_STATUS, STAGE, TIER } from "@/lib/labels";
 
@@ -11,7 +12,7 @@ export const GET = api(async (_, db, { params }: RouteContext<"/api/v1/clientes/
     .eq("phone", phone).order("created_at", { referencedTable: "leads", ascending: false }).maybeSingle();
   if (!c) throw new ApiError(404, "No hay un cliente con ese teléfono");
   return {
-    cliente: { nombre: c.name, enlace: c.client_portals ? `${process.env.APP_URL}/c/${c.client_portals.token}` : null },
+    cliente: { nombre: c.name, enlace: c.client_portals ? `${appUrl()}/c/${c.client_portals.token}` : null },
     proyectos: c.leads.map((l) => {
       const p = l.projects;
       const approved = p?.quotes.find((q) => q.status === "aprobada");

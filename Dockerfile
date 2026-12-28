@@ -12,11 +12,7 @@ COPY scripts ./scripts
 COPY supabase ./supabase
 
 FROM dependencias AS compilacion
-# Las variables NEXT_PUBLIC_* quedan fijas al construir. Si cambian, hay que reconstruir.
-ARG NEXT_PUBLIC_SUPABASE_URL
-ARG NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-ARG NEXT_PUBLIC_WHATSAPP
-ARG APP_URL
+# No necesita variables: la configuración se lee al iniciar el contenedor.
 COPY . .
 RUN DOCKER_BUILD=1 npm run build
 

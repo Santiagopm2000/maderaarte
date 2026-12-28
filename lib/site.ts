@@ -1,4 +1,5 @@
 import "server-only";
+import { hasSupabase, missingEnv, siteWhatsapp } from "./env";
 import { FURNITURE } from "./labels";
 import { serviceClient } from "./supabase/server";
 
@@ -9,8 +10,9 @@ export type Topic = { question: string; answer: string };
 
 /** Datos públicos de la empresa. Si la base no responde, el sitio se muestra igual. */
 export async function siteInfo() {
-  const { data: s } = await serviceClient("Sitio web").from("settings").select("*").maybeSingle();
-  const digits = (s?.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP || "").replace(/\D/g, "");
+  if (!hasSupabase()) console.error("[configuración] Faltan variables:", missingEnv().join(", "));
+  const { data: s } = hasSupabase() ? await serviceClient("Sitio web").from("settings").select("*").maybeSingle() : { data: null };
+  const digits = (s?.whatsapp || siteWhatsapp()).replace(/\D/g, "");
   const whatsapp = /^3\d{9}$/.test(digits) ? `57${digits}` : digits || null;
   const address = [s?.address, s?.city].filter(Boolean).join(", ") || null;
   const days = (s?.work_days ?? []).map((d) => DAYS[d - 1]);

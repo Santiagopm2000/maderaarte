@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ClientForm } from "@/components/app/client-form";
 import { PortalLink } from "@/components/app/portal-link";
 import { Badge, Empty, PageHead, Section } from "@/components/ui";
+import { appUrl } from "@/lib/env";
 import { date, dateTime } from "@/lib/format";
 import { FURNITURE, LEAD_STAGE } from "@/lib/labels";
 import { requireSession } from "@/lib/session";
@@ -29,7 +30,7 @@ export default async function Page({ params }: PageProps<"/app/clientes/[id]">) 
           {leads?.length ? <ul className="divide-y divide-line">{leads.map((l) => (
             <li key={l.id}><Link href={`/app/ventas/${l.id}`} className="flex items-center justify-between gap-3 py-3 text-sm"><span><b>{l.projects?.name ?? FURNITURE[l.furniture_type]}</b><span className="block text-slate">{l.code}, {date(l.created_at)}</span></span><Badge>{LEAD_STAGE[l.stage]}</Badge></Link></li>
           ))}</ul> : <Empty>Crea la primera oportunidad de este cliente.</Empty>}
-          {portal && <PortalLink url={`${process.env.APP_URL ?? ""}/c/${portal.token}`} clientId={id} seen={portal.last_seen_at ? dateTime(portal.last_seen_at) : null} />}
+          {portal && <PortalLink url={`${appUrl()}/c/${portal.token}`} clientId={id} seen={portal.last_seen_at ? dateTime(portal.last_seen_at) : null} />}
         </Section>
       </div>
     </>

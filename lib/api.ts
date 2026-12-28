@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { hasSupabase } from "./env";
 import { errorText } from "./result";
 import { serviceClient } from "./supabase/server";
 
@@ -14,7 +15,7 @@ export function api<C>(handler: (request: Request, db: Db, context: C) => Promis
   return async (request: Request, context: C) => {
     const key = process.env.N8N_API_KEY;
     const sent = request.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
-    if (!key || key.length < 24) return NextResponse.json({ error: "La integración no está configurada" }, { status: 503 });
+    if (!key || key.length < 24 || !hasSupabase()) return NextResponse.json({ error: "La integración no está configurada" }, { status: 503 });
     if (!timingSafeEqual(digest(sent), digest(key))) return NextResponse.json({ error: "Clave no válida" }, { status: 401 });
     try {
       return NextResponse.json(await handler(request, serviceClient("Asistente de WhatsApp"), context));

@@ -61,7 +61,7 @@ Para empezar sin datos ficticios, cambia el paso 4 por `docker compose run --rm 
 
 | Si ocurre esto | Haz esto |
 | --- | --- |
-| Cambiaste la dirección o la clave pública de Supabase, `APP_URL` o el WhatsApp | `docker compose up -d --build`, porque quedan fijas al construir |
+| Cambiaste algo en `.env` | `docker compose up -d` |
 | El puerto 3000 está ocupado | Cambia `PUERTO` y `APP_URL` en `.env` y repite el paso 5 |
 | Quieres ver los errores | `docker compose logs -f app` |
 | Descargaste una versión nueva | `docker compose build herramientas` y repite los pasos 3 y 5 |
@@ -133,6 +133,15 @@ npm start
 ```
 
 Cuando tengas la dirección definitiva, actualiza `APP_URL` y vuelve a publicar.
+
+### En Easypanel
+
+1. Crea un servicio **App** con origen en este repositorio, rama `main`, y construcción con **Dockerfile**.
+2. En **Environment** agrega las variables obligatorias: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` y `APP_URL` (la dirección completa, con `https://`). Las de n8n pueden esperar.
+3. En **Domains** apunta el dominio al puerto `3000`.
+4. Despliega y abre `/ingresar`. Si falta algo, esa página dice qué es.
+
+Las tablas se crean aparte, desde tu equipo, con el paso 3 de [Probar con Docker y Supabase](#probar-con-docker-y-supabase). Al cambiar una variable basta con volver a desplegar.
 
 ## Datos de demostración
 

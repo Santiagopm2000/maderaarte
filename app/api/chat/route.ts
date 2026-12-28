@@ -1,6 +1,7 @@
 import { createHash, createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { hasSupabase } from "@/lib/env";
 import { serviceClient } from "@/lib/supabase/server";
 
 export const maxDuration = 60;
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
 
   const url = process.env.N8N_CHAT_WEBHOOK_URL;
   const secret = process.env.N8N_WEBHOOK_SECRET;
-  if (!url || !secret) return say("El asistente no está conectado", 503);
+  if (!url || !secret || !hasSupabase()) return say("El asistente no está conectado", 503);
 
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "sin-ip";
   const hash = createHash("sha256").update(`${ip}${process.env.SUPABASE_SECRET_KEY}`).digest("hex");

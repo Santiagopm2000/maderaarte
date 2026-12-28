@@ -9,6 +9,7 @@ import { PortalLink } from "@/components/app/portal-link";
 import { Uploader } from "@/components/app/uploader";
 import { Form } from "@/components/form";
 import { Badge, Empty, Facts, Field, Options, PageHead, Reveal, Section, TrafficLight } from "@/components/ui";
+import { appUrl } from "@/lib/env";
 import { cancelProject, moveLead, saveFinalMeasures, updateLead } from "@/lib/actions/sales";
 import { asMeasures, date, dateTime, money, phoneText } from "@/lib/format";
 import { APPOINTMENT, APPOINTMENT_STATUS, FURNITURE, LEAD_STAGE, PROJECT_STATUS, QUOTE_STATUS, SOURCE, STAGE, TIER } from "@/lib/labels";
@@ -41,7 +42,7 @@ export default async function Page({ params }: PageProps<"/app/ventas/[id]">) {
   const approved = quotes?.find((q) => q.status === "aprobada");
   const canQuote = sales && (!project || project.status === "cotizacion");
   const locked = project?.stage && project.stage !== "pendiente";
-  const appUrl = process.env.APP_URL ?? "";
+  const site = appUrl();
 
   const next =
     project?.status === "cancelado" ? null
@@ -125,7 +126,7 @@ export default async function Page({ params }: PageProps<"/app/ventas/[id]">) {
           <Section title="Cliente" action={sales && <Link href={`/app/clientes/${client.id}`} className="link text-sm">Editar</Link>}>
             <Facts items={[["Teléfono", <a key="t" className="link" href={`tel:+${client.phone}`}>{phoneText(client.phone)}</a>], ["Correo", client.email], ["Dirección", lead.site_address ?? client.address], ["Ciudad", client.city]]} />
             <a href={`https://wa.me/${client.phone}`} target="_blank" rel="noreferrer" className="btn-plain mt-4 w-full">Escribir por WhatsApp</a>
-            {portal && <PortalLink url={`${appUrl}/c/${portal.token}`} clientId={client.id} seen={portal.last_seen_at ? dateTime(portal.last_seen_at) : null} />}
+            {portal && <PortalLink url={`${site}/c/${portal.token}`} clientId={client.id} seen={portal.last_seen_at ? dateTime(portal.last_seen_at) : null} />}
           </Section>
 
           <Section title="Citas">

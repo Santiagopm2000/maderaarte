@@ -2,5 +2,8 @@
 import { createBrowserClient } from "@supabase/ssr";
 import type { Database } from "../db";
 
-export const browserClient = () =>
-  createBrowserClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
+/** La dirección y la clave pública llegan en la página (app/app/layout.tsx), no fijas en el JavaScript. */
+export const browserClient = () => {
+  const { url, key } = document.getElementById("supabase")!.dataset;
+  return createBrowserClient<Database>(url!, key!);
+};

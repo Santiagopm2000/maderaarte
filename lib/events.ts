@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import { appUrl } from "./env";
 import { serviceClient } from "./supabase/server";
 
 type Payload = Record<string, unknown> & { portal_token?: string | null };
@@ -21,7 +22,7 @@ export async function dispatchEvents() {
     const { portal_token, ...data } = e.payload as Payload;
     const body = JSON.stringify({
       id: e.id, tipo: e.type, fecha: e.created_at,
-      datos: { ...data, enlace_cliente: portal_token ? `${process.env.APP_URL}/c/${portal_token}` : null },
+      datos: { ...data, enlace_cliente: portal_token ? `${appUrl()}/c/${portal_token}` : null },
     });
     const timestamp = Math.floor(Date.now() / 1000).toString();
     const signature = createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
